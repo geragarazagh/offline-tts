@@ -2,7 +2,7 @@
 name: offline-tts
 description: "Reads a text aloud into an audio file (mp3, m4a or wav) with the computer's own voices, offline: Siri voices on a Mac, Piper or system voices on Linux and Windows, numbers and dates read right. Use when someone wants a text, article, file or chat answer turned into speech to listen to later."
 license: MIT
-compatibility: "Needs an assistant that runs commands on the person's computer (a terminal agent). Best on macOS 13 or newer; Linux through Piper or espeak-ng; Windows through its built-in voices. Chat apps have no voices in their sandbox."
+compatibility: "Needs an assistant that runs commands on the person's computer (a terminal agent). Best on a Mac; Linux through Piper or espeak-ng; Windows through its built-in voices. Chat apps have no voices in their sandbox."
 ---
 
 # Offline TTS
@@ -98,8 +98,8 @@ for example `/Users/ann/Downloads/Report.mp3  1:27`.
 
 A language with no Siri voice on the Mac falls back to the best other
 voice. Siri voices have to be downloaded once, by the person: System
-Settings › Accessibility › Read & Speak (Spoken Content on macOS 13-15) ›
-the ⓘ next to System voice (Manage Voices… on 13-15) › the language › a
+Settings › Accessibility › Read & Speak (older systems: Spoken Content) ›
+the ⓘ next to System voice (Manage Voices… on older systems) › the language › a
 Siri voice. Mention it once when `-L` shows no Siri voice for the language.
 
 ### macOS without `tts`
@@ -232,7 +232,7 @@ recordings of them. Piper voices each carry their own licence in their
 
 Name the command for the person's system and wait for a yes.
 
-- macOS 13 or newer, Apple Silicon, Homebrew: `brew install
+- A Mac with Apple Silicon and Homebrew: `brew install
   geragarazagh/tap/tts` (the TTS app; the command is inside it at
   `/Applications/TTS.app/Contents/Resources/tts`). Without Homebrew: the
   TTS.dmg from github.com/geragarazagh/tts/releases. On an Intel Mac, the
