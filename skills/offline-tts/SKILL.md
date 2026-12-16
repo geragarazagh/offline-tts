@@ -71,6 +71,7 @@ Find it, in this order, and use the first that prints a line starting with
 
 ```
 /Applications/TTS.app/Contents/Resources/tts -h
+~/.local/share/tts/tts -h
 tts -h
 ```
 
@@ -92,7 +93,7 @@ TTS -v female -r 1 -o "OUTPUT.mp3" "TEXT.txt"
 `-v`: `female`, `male`, or a name or id from the list (`"Voice 1"`,
 `Milena`; several, comma-separated, one per language). `-r`: speed, 1 =
 normal, 0.6 to 3.9 (the voice speaks faster itself, no stretching). `-o`: a
-folder or a file path; the extension sets the format (mp3, m4a, wav, aiff).
+folder or a file path (without it: the Desktop, so always pass it); the extension sets the format (mp3, m4a, wav, aiff).
 mp3 needs ffmpeg; without it use `.m4a`. It prints the path and length,
 for example `/Users/ann/Downloads/Report.mp3  1:27`.
 
@@ -236,9 +237,11 @@ Name the command for the person's system and wait for a yes.
   geragarazagh/tap/tts` (the TTS app; the command is inside it at
   `/Applications/TTS.app/Contents/Resources/tts`). Without Homebrew: the
   TTS.dmg from github.com/geragarazagh/tts/releases. On an Intel Mac, the
-  command alone: `mkdir -p ~/.local/bin && curl -fsSL
-  https://raw.githubusercontent.com/geragarazagh/tts/v0.5/tts -o
-  ~/.local/bin/tts && chmod +x ~/.local/bin/tts`.
+  command alone, with its pronunciation dictionary beside it: `mkdir -p
+  ~/.local/share/tts && cd ~/.local/share/tts && curl -fsSLO
+  https://raw.githubusercontent.com/geragarazagh/tts/v0.12/tts && curl -fsSLO
+  https://raw.githubusercontent.com/geragarazagh/tts/v0.12/pronounce.json &&
+  chmod +x tts`.
 - mp3 on a Mac: `brew install ffmpeg`.
 - Linux: `sudo apt install ffmpeg espeak-ng python3-venv` (or the system's
   package manager), then Piper in a virtual environment of its own:
