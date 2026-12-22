@@ -29,13 +29,14 @@ listed the voices (step 2 below), with the default for each:
    computer uses, with their gender. Default: the best female voice.
 2. Speed: normal, or faster or slower (for example 1.5× or 0.8×).
    Default: normal.
-3. Where to save it and the format. Default: mp3 next to the text file, or
-   in the Downloads folder when the text came in the message.
+3. Where to save it and the format. Default: mp3 (m4a on a Mac that has no
+   ffmpeg) next to the text file, or in the Downloads folder when the text
+   came in the message.
 
 A reply such as «ok» or «go» takes the defaults. Keep the answers for the
 rest of the conversation and do not ask again. If the agent keeps files,
-offer once to save the answers in `~/.config/offline-tts.txt` (plain
-lines such as `voice: Voice 2`) and read that file before asking next time.
+offer once to save the answers in `~/.config/offline-tts.txt` (the lines
+`voice: Voice 2`, `speed: 1`, `format: mp3`, `folder: ~/Downloads`) and read that file before asking next time.
 
 ## Every file
 
@@ -54,7 +55,12 @@ lines such as `voice: Voice 2`) and read that file before asking next time.
 
 File name: the text file's name, or the first three or four words of the
 text, with the format's extension. If that name exists, add « (2)»; never
-overwrite a file.
+overwrite a file: the commands below do it without asking, so look first.
+Files on the way (the prepared text, a `.wav` before the mp3) go into a new
+temporary folder, TEMP below, which is deleted at the end.
+
+A long text (over about 20,000 characters, a chapter) takes minutes: run the
+command in the background, or with a longer time limit, and wait for its end.
 
 ## Engines
 
@@ -118,9 +124,9 @@ say -v "Milena" -r 175 -f "TEXT.txt" --file-format=m4af --data-format=aac -o "OU
 ```
 
 `-r` is words per minute; normal is about 175 to 180. For a speed, multiply:
-1.5× is about 265, 2× about 350. For mp3: make a `.wav` with
+1.5× is about 265, 2× about 350. For mp3: make `TEMP/speech.wav` with
 `--file-format=WAVE --data-format=LEI16`, then
-`ffmpeg -i OUTPUT.wav -c:a libmp3lame -q:a 4 OUTPUT.mp3`.
+`ffmpeg -i TEMP/speech.wav -c:a libmp3lame -q:a 4 OUTPUT.mp3`.
 
 ### Linux
 
@@ -145,8 +151,8 @@ espeak-ng when Piper cannot be installed (robotic, but everywhere).
   `0.67`, 0.8× is `1.25`):
 
 ```
-~/.local/share/piper/bin/python3 -m piper --data-dir ~/.local/share/piper-voices -m ru_RU-irina-medium --length-scale 1 -i "TEXT.txt" -f "OUTPUT.wav"
-ffmpeg -i "OUTPUT.wav" -c:a libmp3lame -q:a 4 "OUTPUT.mp3"
+~/.local/share/piper/bin/python3 -m piper --data-dir ~/.local/share/piper-voices -m ru_RU-irina-medium --length-scale 1 -i "TEXT.txt" -f "TEMP/speech.wav"
+ffmpeg -i "TEMP/speech.wav" -c:a libmp3lame -q:a 4 "OUTPUT.mp3"
 ```
 
 - espeak-ng: `espeak-ng -v ru -s 175 -f "TEXT.txt" -w "OUTPUT.wav"`
@@ -161,12 +167,15 @@ Windows has no Ukrainian voice; for Ukrainian use Piper (`python -m pip
 install piper-tts`, then the Linux commands with `python` in place of
 `~/.local/share/piper/bin/python3`).
 
-Write the lines below to a file `speak.ps1` in the temporary folder, with
+Write the lines below to a file `speak.ps1` in the temporary folder, saved as
+UTF-8 with a byte order mark (without it Windows PowerShell reads names in
+Russian or Ukrainian as garbage; from Python: `encoding='utf-8-sig'`), with
 the voice name from the list, the paths and the rate filled in, and run it
 with `powershell -NoProfile -ExecutionPolicy Bypass -File speak.ps1` (the
 bypass applies to this one run). To list the voices (name, language,
 gender), run a file with only the first three lines. If no voice of the
-text's language is listed, use Piper.
+text's language is listed, use Piper: not every voice added in Settings is
+open to this command.
 
 ```
 Add-Type -AssemblyName System.Speech
@@ -211,6 +220,10 @@ Change nothing else: do not shorten, translate, correct or retell the
 text. For a text over about 20,000 characters, rewrite only the paragraphs
 with digits or signs and keep the rest as it is.
 
+Then compare the copy with the source line by line (`diff`, or a few lines of
+Python): every difference must be one you meant. A sentence lost in retyping
+is not heard by anyone but the listener.
+
 ## Check
 
 - The file exists and is not empty.
@@ -240,8 +253,11 @@ Name the command for the person's system and wait for a yes.
   command alone, with its pronunciation dictionary beside it: `mkdir -p
   ~/.local/share/tts && cd ~/.local/share/tts && curl -fsSLO
   https://raw.githubusercontent.com/geragarazagh/tts/v0.12/tts && curl -fsSLO
-  https://raw.githubusercontent.com/geragarazagh/tts/v0.12/pronounce.json &&
-  chmod +x tts`.
+  https://raw.githubusercontent.com/geragarazagh/tts/v0.12/pronounce.json`,
+  then `shasum -a 256 tts pronounce.json` must print
+  `a018db17fed78ab907656f97a536d92d17c77fbd9fbb174659e76c28dd4a0d0e` and
+  `f3df3d51476a1e1c7d96da7f50dec5297313824c8380d1e37f42f3a64f558b48`; then
+  `chmod +x tts`.
 - mp3 on a Mac: `brew install ffmpeg`.
 - Linux: `sudo apt install ffmpeg espeak-ng python3-venv` (or the system's
   package manager), then Piper in a virtual environment of its own:
