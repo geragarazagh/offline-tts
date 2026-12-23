@@ -1,6 +1,6 @@
 {
   "name": "offline-tts",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Reads text aloud into an audio file with the computer's own voices, offline.",
   "author": {
     "name": "Herman Harazha",
