@@ -1,5 +1,5 @@
 {
   "name": "offline-tts",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Reads text aloud into an audio file with the computer's own voices, offline."
 }
