@@ -170,7 +170,8 @@ install piper-tts`, then the Linux commands with `python` in place of
 Write the lines below to a file `speak.ps1` in the temporary folder, saved as
 UTF-8 with a byte order mark (without it Windows PowerShell reads names in
 Russian or Ukrainian as garbage; from Python: `encoding='utf-8-sig'`), with
-the voice name from the list, the paths and the rate filled in, and run it
+the voice name from the list, the paths and the rate filled in (an apostrophe
+in a path is written twice: `'C:\Users\Ann\Don''t.wav'`), and run it
 with `powershell -NoProfile -ExecutionPolicy Bypass -File speak.ps1` (the
 bypass applies to this one run). To list the voices (name, language,
 gender), run a file with only the first three lines. If no voice of the
