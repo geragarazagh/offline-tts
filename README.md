@@ -2,7 +2,7 @@
 
 # Offline TTS
 
-Reads text aloud into an audio file with the computer's own voices, offline.
+Reads text aloud into an audio file with the computer's own voices.
 
 ## Install
 
